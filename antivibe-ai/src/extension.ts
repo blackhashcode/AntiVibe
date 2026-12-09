@@ -743,6 +743,7 @@ async function runSolution(problem: Problem, source: string, language: Language)
                 language,
                 signature: problem.signature,
                 compiler: getConfig().get<string>('cppCompiler', 'g++'),
+                javaHome: getConfig().get<string>('javaHome', ''),
                 function: problem.function?.name ?? null,
                 requires: problem.requires,
                 compare: problem.compare,

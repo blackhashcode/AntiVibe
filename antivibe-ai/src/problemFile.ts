@@ -13,6 +13,11 @@ export function findProblemId(text: string): string | undefined {
 }
 
 export function fileNameFor(problem: { id: string }, language: Language = 'python'): string {
+    if (language === 'java') {
+        // Java files are named like the class inside them: two-sum -> TwoSum.java
+        const className = problem.id.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join('');
+        return `${className}.java`;
+    }
     return `${problem.id.replace(/-/g, '_')}${LANGUAGES[language].extension}`;
 }
 

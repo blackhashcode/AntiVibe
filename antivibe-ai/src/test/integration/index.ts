@@ -170,6 +170,30 @@ export async function run(): Promise<void> {
         .trim().split('\n').map(line => JSON.parse(line)).filter(e => e.language === 'cpp');
     assert.ok(cppEvents.some(e => e.event === 'check' && e.problem === 'rectangle-area' && e.all_passed));
 
+    // Java: a PascalCase file in its own folder, its own progress, compiled tests
+    await vscode.workspace.getConfiguration('antivibe').update('language', 'java', vscode.ConfigurationTarget.Workspace);
+    await vscode.commands.executeCommand('antivibe.continue');
+    editor = activeEditor();
+    assert.match(editor.document.uri.fsPath, /antivibe-practice[\\/]java[\\/]RectangleArea\.java$/);
+    assert.match(editor.document.getText(), /^\/\/ antivibe-problem: rectangle-area/);
+    assert.match(editor.document.getText(), /class RectangleArea \{\n {4}public static double rectangleArea\(double width, double height\)/);
+    assert.strictEqual(await start('is-even'), undefined, 'Java progress is separate, so its milestone 2 is locked');
+
+    result = await check();
+    assert.strictEqual(result.loadError, undefined, JSON.stringify(result.loadError));
+    assert.strictEqual(result.allPassed, false);
+    await replaceInEditor('        // your code here\n        return 0.0;', '        return width * height;');
+    result = await check();
+    assert.strictEqual(result.allPassed, true, JSON.stringify(result.cases));
+
+    await replaceInEditor('return width * height;', 'return width * height');
+    result = await check();
+    assert.match(result.loadError?.message ?? '', /does not compile/);
+    assert.ok(result.loadError?.line, 'a Java compile error points at a line');
+
+    await vscode.commands.executeCommand('antivibe.continue');
+    assert.match(activeEditor().document.uri.fsPath, /java[\\/]FullName\.java$/);
+
     // Exercise files save themselves shortly after typing stops
     await vscode.workspace.getConfiguration('antivibe').update('language', 'python', vscode.ConfigurationTarget.Workspace);
     await start('rectangle-area');

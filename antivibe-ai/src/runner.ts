@@ -8,6 +8,8 @@ export interface TestSpec {
     signature?: Signature | null;
     /** The C++ compiler to use */
     compiler?: string;
+    /** Folder of the JDK to use for Java; empty means JAVA_HOME or the PATH */
+    javaHome?: string;
     /** The function called by `args` tests; null for problems tested only through snippets */
     function: string | null;
     /** Names the solution has to define */

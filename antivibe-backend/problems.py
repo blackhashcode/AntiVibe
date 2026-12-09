@@ -49,9 +49,12 @@ from typing import Optional
 
 import curriculum_cpp
 import curriculum_dsa
+import curriculum_java
 import curriculum_oop
 import curriculum_python
-from languages import cpp_starter, display_value, exception_name, function_name, parse_type
+from languages import (
+    cpp_starter, display_value, exception_name, function_name, java_class, java_starter, parse_type,
+)
 
 HINT_LABELS = {
     1: "Conceptual nudge",
@@ -89,6 +92,7 @@ def assemble(tracks: list) -> dict:
 CURRICULA = {
     "python": assemble([curriculum_python.TRACK, curriculum_oop.TRACK, curriculum_dsa.TRACK]),
     "cpp": assemble(curriculum_cpp.TRACKS),
+    "java": assemble(curriculum_java.TRACKS),
 }
 
 # The Python curriculum, under the names used before there were other languages
@@ -103,6 +107,8 @@ def starter_code(problem: dict, language: str = "python") -> str:
         return problem["starter"].lstrip("\n")
     if language == "cpp":
         return cpp_starter(problem["signature"])
+    if language == "java":
+        return java_starter(problem["signature"], java_class(problem["id"]))
     function = problem["function"]
     return f"def {function['name']}({', '.join(function['params'])}):\n    pass\n"
 

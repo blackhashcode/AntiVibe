@@ -2,7 +2,7 @@
     "name": "antivibe-ai",
     "displayName": "Antivibe.ai",
     "description": "Milestone-based coding tutor: learn Python, C++ and Java - fundamentals, OOP and DSA - by writing the code yourself, with lessons, instant tests and progressive hints",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "engines": {
         "vscode": "^1.85.0"
     },
@@ -172,6 +172,11 @@
                     "type": "string",
                     "default": "g++",
                     "description": "C++ compiler used to build your C++ solutions (g++ or clang++)."
+                },
+                "antivibe.javaHome": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Folder of the JDK used for your Java solutions (the one containing bin/javac). Empty: JAVA_HOME, or javac and java on the PATH."
                 },
                 "antivibe.autoSave": {
                     "type": "boolean",

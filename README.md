@@ -18,7 +18,7 @@
 - 💡 **Progressive Hints**: four hints per exercise, unlocked one at a time - from a conceptual nudge to the code structure, never the full solution
 - 🔍 **Free-form Hints**: select any code, describe the problem, and get a hint even outside the learning path
 
-Solutions can be written in **Python** or **C++** (Java is planned). Each language has its own learning path - fundamentals, OOP and DSA - with lessons written for that language, and progress is kept separately for each. Pick one with the 🌐 button at the top of the Learning Path.
+Solutions can be written in **Python**, **C++** or **Java**. Each language has its own learning path - fundamentals, OOP and DSA - with lessons written for that language, and progress is kept separately for each. Pick one with the 🌐 button at the top of the Learning Path.
 
 ## Quick Start
 
@@ -28,6 +28,7 @@ Solutions can be written in **Python** or **C++** (Java is planned). Each langua
 - Node.js (to build the VS Code extension)
 - Python 3.9+ (for the backend server and for running your solutions)
 - For C++: g++ (or clang++) on the PATH - on Windows, for example from MSYS2
+- For Java: a JDK, version 17 or newer (`javac -version` should work in a terminal)
 
 ### Installation & Setup
 
@@ -86,8 +87,9 @@ Other commands: **Antivibe: Pick an Exercise** (any exercise in an unlocked mile
 - `antivibe.apiUrl` - backend address (default `http://localhost:8000/api`)
 - `antivibe.pythonPath` - Python interpreter used to run your solutions (default `python`)
 - `antivibe.lockMilestones` - keep milestones locked until the previous one is finished (default on; turn off to open any exercise)
-- `antivibe.language` - the language the Learning Path shows: `python` or `cpp`
+- `antivibe.language` - the language the Learning Path shows: `python`, `cpp` or `java`
 - `antivibe.cppCompiler` - the C++ compiler (default `g++`)
+- `antivibe.javaHome` - the JDK folder, if `javac` is not on the PATH and JAVA_HOME is not set
 - `antivibe.autoSave` - save exercise files automatically a moment after you stop typing (default on); a check always saves too
 - `antivibe.practiceFolder` - where to keep `antivibe-practice/` (default: the open folder, or `~/antivibe`)
 
@@ -129,7 +131,7 @@ Other commands: **Antivibe: Pick an Exercise** (any exercise in an unlocked mile
 
 **Debug exercises** start from code that almost works. Your job is to trace it, find the bug and fix it - the skill you need most when your own code fails.
 
-**Adding content:** the tracks live in `antivibe-backend/curriculum_python.py`, `curriculum_oop.py` and `curriculum_dsa.py`; the format is described at the top of `problems.py`. Add a reference solution to `tests/reference_solutions.py`, and `pytest` checks that the lesson and exercise are complete, that the starter code fails, and that the tests can actually be passed.
+**Adding content:** the Python tracks live in `antivibe-backend/curriculum_python.py`, `curriculum_oop.py` and `curriculum_dsa.py`, the C++ tracks in `curriculum_cpp_*.py` and the Java tracks in `curriculum_java_*.py`; the format is described at the top of `problems.py`. Add a reference solution to `tests/reference_solutions*.py`, and `pytest` checks that the lesson and exercise are complete, that the starter code fails, and that the tests can actually be passed.
 
 ## API Endpoints
 
@@ -154,6 +156,9 @@ AntiVibe/
 │   ├── curriculum_oop.py       # Track 2
 │   ├── curriculum_dsa.py       # Track 3
 │   ├── classic_problems.py     # Classic algorithm problems used by the tracks
+│   ├── curriculum_cpp*.py      # The C++ tracks
+│   ├── curriculum_java*.py     # The Java tracks
+│   ├── languages.py            # Starter code and value formats per language
 │   ├── tests/                  # pytest suite
 │   └── requirements.txt        # Python dependencies
 └── antivibe-ai/                # VS Code extension
@@ -166,11 +171,11 @@ AntiVibe/
     │   ├── runner.ts           # Runs solutions against tests
     │   ├── views.ts            # Lesson, hint and results panels
     │   └── test/               # Unit and end-to-end tests
-    ├── runner/run_tests.py     # Python test harness
+    ├── runner/                 # Test harness: run_tests.py, plus cpp_runner.py and java_runner.py
     └── package.json            # Extension config
 ```
 
-Your solution runs on your own machine, in a separate Python process started by the extension (stopped after 10 seconds). The backend never executes code. Progress is stored by VS Code on your machine.
+Your solution runs on your own machine, in a separate process started by the extension (Python solutions are stopped after 10 seconds; C++ and Java are compiled first and each test gets 3 seconds). The backend never executes code. Progress is stored by VS Code on your machine.
 
 ## Development
 
@@ -212,7 +217,7 @@ npm run test:integration   # End-to-end test in a real VS Code window (backend m
 
 - More milestones (trees, graphs, sorting, file handling)
 - Hints that react to your code and your failing tests
-- More programming languages
+- A code review for C++ and Java solutions
 
 ## Contributing
 

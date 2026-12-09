@@ -4,6 +4,15 @@ All notable changes to the "antivibe-ai" extension will be documented in this fi
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [0.5.0]
+
+### Added
+
+- Java: a full learning path - Java Fundamentals, Object-Oriented Java, and DSA in Java (with Binary Search Trees) - with lessons, quizzes and 82 exercises
+- Java-specific Debug exercises (a switch without break, strings that never change, hidden fields, integer division)
+- Java solutions are compiled with javac and run in one JVM; a test that hangs is stopped after 3 seconds, and errors point at the line in your file
+- `antivibe.javaHome` setting for a JDK that is not on the PATH
+
 ## [0.4.0]
 
 ### Added

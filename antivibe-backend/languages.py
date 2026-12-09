@@ -123,6 +123,63 @@ def cpp_starter(signature):
 
 
 # ---------------------------------------------------------------------------
+# Java
+# ---------------------------------------------------------------------------
+
+JAVA_HEADER = "import java.util.*;\n"
+
+JAVA_PRIMITIVES = {"int": "int", "long": "long", "float": "double", "bool": "boolean", "str": "String", "char": "char"}
+JAVA_BOXED = {"int": "Integer", "long": "Long", "float": "Double", "bool": "Boolean", "str": "String", "char": "Character"}
+
+
+def java_type(t, boxed=False):
+    name, args = t
+    if name in JAVA_PRIMITIVES:
+        return JAVA_BOXED[name] if boxed else JAVA_PRIMITIVES[name]
+    if name == "array":
+        return f"{java_type(args[0])}[]"
+    if name == "list":
+        return f"List<{java_type(args[0], True)}>"
+    if name == "set":
+        return f"Set<{java_type(args[0], True)}>"
+    if name == "dict":
+        return f"Map<{java_type(args[0], True)}, {java_type(args[1], True)}>"
+    raise ValueError(f"unknown type {name}")
+
+
+def java_class(problem_id):
+    """The class a Java exercise lives in: rectangle-area -> RectangleArea."""
+    return "".join(word[:1].upper() + word[1:] for word in problem_id.split("-"))
+
+
+def java_default_return(t):
+    name, args = t
+    simple = {"int": "0", "long": "0", "float": "0.0", "bool": "false", "str": '""', "char": "' '"}
+    if name in simple:
+        return simple[name]
+    if name == "array":
+        inner = java_type(args[0])
+        # new int[0], new int[0][] for an array of arrays
+        return f"new {inner.split('[')[0]}[0]{inner[len(inner.split('[')[0]):]}"
+    return {"list": "new ArrayList<>()", "set": "new HashSet<>()", "dict": "new HashMap<>()"}[name]
+
+
+def java_method(signature, body="        // your code here\n"):
+    returns = parse_type(signature["returns"])
+    params = ", ".join(f"{java_type(parse_type(p[1]))} {p[0]}" for p in signature["params"])
+    return (
+        f"    public static {java_type(returns)} {function_name(signature['name'], 'java')}({params}) {{\n"
+        f"{body}"
+        f"        return {java_default_return(returns)};\n"
+        f"    }}\n"
+    )
+
+
+def java_starter(signature, class_name):
+    return f"{JAVA_HEADER}\nclass {class_name} {{\n{java_method(signature)}}}\n"
+
+
+# ---------------------------------------------------------------------------
 # Writing values and calls the way each language reads
 # ---------------------------------------------------------------------------
 
@@ -132,6 +189,8 @@ def display_value(value, language, t=None):
         return repr(value)
     if t is not None and t[0] == "char":
         return f"'{value}'"
+    if language == "java" and t is not None and t[0] == "long":
+        return f"{value}L"
     return json.dumps(value, ensure_ascii=False)
 
 

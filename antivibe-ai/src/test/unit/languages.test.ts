@@ -120,3 +120,82 @@ test('a C++ solution is compiled and tested', { skip: !hasCompiler() && 'g++ is 
         await fs.promises.rm(dir, { recursive: true, force: true });
     }
 });
+
+const JAVA_PROBLEM: Problem = {
+    ...CPP_PROBLEM,
+    language: 'java',
+    examples: ['twoSum([2, 7, 11, 15], 9) -> [0, 1]'],
+    starter: 'import java.util.*;\n\nclass TwoSum {\n    public static int[] twoSum(int[] nums, int target) {\n        return new int[0];\n    }\n}\n'
+};
+
+test('a Java exercise is a PascalCase file with // comments', () => {
+    assert.strictEqual(fileNameFor(JAVA_PROBLEM, 'java'), 'TwoSum.java');
+    assert.strictEqual(fileNameFor({ id: 'bst-insert' }, 'java'), 'BstInsert.java');
+    const starter = buildStarter(JAVA_PROBLEM, 'java');
+    assert.ok(starter.startsWith('// antivibe-problem: two-sum\n//\n'));
+    assert.strictEqual(findProblemId(starter), 'two-sum');
+    assert.ok(starter.includes('//   twoSum([2, 7, 11, 15], 9) -> [0, 1]'));
+    assert.ok(starter.endsWith('class TwoSum {\n    public static int[] twoSum(int[] nums, int target) {\n        return new int[0];\n    }\n}\n'));
+});
+
+function hasJdk(): boolean {
+    try {
+        execFileSync('javac', ['-version'], { stdio: 'ignore' });
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+test('a Java solution is compiled and tested', { skip: !hasJdk() && 'no JDK is installed' }, async () => {
+    const dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'antivibe-java-unit-'));
+    const solutionPath = path.join(dir, 'TwoSum.java');
+    await fs.promises.writeFile(solutionPath, [
+        'import java.util.*;',
+        '',
+        'class TwoSum {',
+        '    public static int[] twoSum(int[] nums, int target) {',
+        '        for (int i = 0; i < nums.length; i++)',
+        '            for (int j = i + 1; j < nums.length; j++)',
+        '                if (nums[i] + nums[j] == target) return new int[]{i, j};',
+        '        throw new IllegalArgumentException("no pair");',
+        '    }',
+        '}',
+        ''
+    ].join('\n'));
+    const spec: TestSpec = {
+        language: 'java',
+        signature: CPP_PROBLEM.signature,
+        function: null,
+        requires: [],
+        compare: 'unordered',
+        tests: [
+            { args: [[2, 7, 11, 15], 9], expected: [0, 1] },
+            { args: [[1, 2], 99], expected: [] },
+            { args: [[3, 3], 6], expected: [1, 0], edge: 'repeated values' }
+        ]
+    };
+    const run = () => runTests({
+        pythonPath: process.env.ANTIVIBE_PYTHON ?? 'python',
+        runnerScript: path.resolve(__dirname, '..', '..', '..', 'runner', 'run_tests.py'),
+        solutionPath,
+        spec,
+        timeoutMs: 90000
+    });
+    try {
+        const result = await run();
+        assert.strictEqual(result.loadError, undefined, JSON.stringify(result));
+        assert.deepStrictEqual(result.cases.map(c => c.status), ['pass', 'error', 'pass']);
+        assert.match(result.cases[1].error ?? '', /IllegalArgumentException: no pair/);
+        assert.strictEqual(result.cases[1].line, 8);
+        assert.strictEqual(result.cases[0].call, 'twoSum([2, 7, 11, 15], 9)');
+        assert.strictEqual(result.cases[2].edge, 'repeated values');
+
+        await fs.promises.writeFile(solutionPath, 'class TwoSum {\n    public static int[] twoSum(int[] nums, int target) {\n        return nums\n    }\n}\n');
+        const broken = await run();
+        assert.match(broken.loadError?.message ?? '', /does not compile/);
+        assert.strictEqual(broken.loadError?.line, 3);
+    } finally {
+        await fs.promises.rm(dir, { recursive: true, force: true });
+    }
+});

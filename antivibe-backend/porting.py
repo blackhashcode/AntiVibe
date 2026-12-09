@@ -65,3 +65,16 @@ def port(problem_id, *, hints, description=None, signature=None, tests=None,
         problem["signature"] = signature
     problem.update(overrides)
     return problem
+
+
+def port_java(problem_id, **kwargs):
+    """port() for Java: plain-call tests copied from Python get Java (camelCase) names."""
+    from languages import function_name
+
+    problem = port(problem_id, **kwargs)
+    for test in problem["tests"]:
+        check = test.get("check", "")
+        if "args" not in test and PLAIN_CALL.match(check):
+            name = check[:check.index("(")]
+            test["check"] = function_name(name, "java") + check[len(name):]
+    return problem
