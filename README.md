@@ -3,22 +3,40 @@
 
 # Antivibe.ai VS Code Extension
 
-🚀 **Learn to code, don't just copy-paste!** Antivibe.ai takes you from your first Python function to data structures and algorithms, one milestone at a time. You write every line; it gives you lessons, tests your code, and nudges you with hints instead of solutions.
+🚀 **Learn to code, don't just copy-paste!** Antivibe.ai is a coding tutor inside VS Code. It takes you from your first function to data structures and algorithms, one milestone at a time, in **Python**, **C++** or **Java**. You write every line. Antivibe gives you lessons, tests your code, and nudges you with hints instead of solutions.
 
 ## Features
 
-- 🗺️ **A Learning Path**: three tracks - Python Fundamentals, Object-Oriented Programming, Data Structures & Algorithms - split into 19 milestones
-- 📖 **Lessons**: each milestone starts with a short lesson - the concept, examples, and the mistakes beginners make - and ends with "Check yourself" questions: predict what a piece of code does, then reveal the answer
-- 🏋️ **81 Exercises**: each opens as a starter file with a Plan section and an empty function or class to fill in. "Debug" exercises start from buggy code for you to fix
-- 🔒 **Milestones Unlock in Order**: solve every exercise in a milestone to open the next one
-- 🧪 **Check My Solution**: runs your code against test cases and shows the code that ran, the expected value and what you returned
-- 🧑‍🏫 **Code Review**: after each check, notes on how the code is written - looping over positions instead of items, `if ...: return True else: return False`, changing a list you were given, and more
-- 🧱 **Edge Cases Called Out**: tests that cover an edge case - empty input, zero, negative numbers, a single item, invalid input, a brand-new object - are labelled in the results, so you learn to think of them yourself
-- 📈 **Learning History**: every exercise opened, lesson read, hint revealed and check run is appended to `antivibe-practice/history.jsonl`, with your code and the results, for analysing your progress later
-- 💡 **Progressive Hints**: four hints per exercise, unlocked one at a time - from a conceptual nudge to the code structure, never the full solution
-- 🔍 **Free-form Hints**: select any code, describe the problem, and get a hint even outside the learning path
+### Three languages, one path
 
-Solutions can be written in **Python**, **C++** or **Java**. Each language has its own learning path - fundamentals, OOP and DSA - with lessons written for that language, and progress is kept separately for each. Pick one with the 🌐 button at the top of the Learning Path.
+- 🌐 **Python, C++ and Java**: each language has its own learning path, with lessons written for that language. Switch with the 🌐 button at the top of the Learning Path (or **Antivibe: Choose Language**). Progress is kept separately per language, and exercise files go in their own folder (`antivibe-practice/`, `antivibe-practice/cpp/`, `antivibe-practice/java/`)
+- 🗺️ **Three tracks per language**: Fundamentals, Object-Oriented Programming, and Data Structures & Algorithms - 19 milestones in all
+- 🏋️ **81-82 exercises per language** (Python 81, C++ 82, Java 82), from Rectangle Area to Binary Search Trees and Dynamic Programming
+- 🐞 **Debug exercises**: start from code that almost works - trace it, find the bug and fix it. C++ and Java have their own language-specific bugs (integer division, a `switch` without `break`, a string method whose result is thrown away, a field that hides the parent's, removing from a list while walking it)
+
+### Learning
+
+- 📖 **Lessons**: each milestone starts with a short lesson - the concept, examples, and the mistakes beginners make
+- ❓ **Check-yourself quizzes**: predict what a piece of code does, then reveal the answer
+- 📝 **Starter files with a plan**: each exercise opens as a file with the task, examples, a Plan section to fill in, and an empty function or class to complete. Files are never overwritten
+- 🔒 **Milestones unlock in order**: solve every exercise in a milestone to open the next one (can be turned off)
+- 💡 **Progressive hints**: four hints per exercise, unlocked one at a time - from a conceptual nudge to the code structure, never the full solution
+- 🔍 **Free-form hints**: select any code in any file, describe the problem, and get a hint even outside the learning path
+
+### Checking your code
+
+- 🧪 **Check My Solution** (`Ctrl+Alt+T`): runs your code against the tests and shows, for every test, the code that ran, the expected value and what you got
+- 🧱 **Edge cases called out**: tests for empty input, zero, negative numbers, a single item, invalid input or a brand-new object are labelled, so you learn to think of them yourself
+- 🚨 **Clear errors**: syntax and compile errors, exceptions and crashes point at the line in your file; infinite loops are stopped and reported; a forgotten `return` or a renamed function is explained
+- ⚙️ **Real compilers**: C++ is built with g++ (or clang++), Java with your JDK's `javac`, and both run on your own machine
+- 🧑‍🏫 **Code review** (Python): after each check, notes on how the code is written - looping over positions instead of items, `if ...: return True else: return False`, changing a list you were given, and more
+
+### Your progress
+
+- 🗂️ **Learning Path sidebar**: every track and milestone, what you have solved, and what is still locked
+- ▶️ **Continue Learning**: one click opens your next unsolved exercise, and the lesson when you start a new milestone
+- 💾 **Auto-save**: exercise files save themselves a moment after you stop typing - never an Untitled document or a Save As dialog
+- 📈 **Learning history**: every exercise opened, lesson read, hint revealed, check run and large paste is appended to `antivibe-practice/history.jsonl`, with your code and the results, for analysing your progress later
 
 ## Quick Start
 
@@ -93,7 +111,16 @@ Other commands: **Antivibe: Pick an Exercise** (any exercise in an unlocked mile
 - `antivibe.autoSave` - save exercise files automatically a moment after you stop typing (default on); a check always saves too
 - `antivibe.practiceFolder` - where to keep `antivibe-practice/` (default: the open folder, or `~/antivibe`)
 
+### Keyboard shortcuts
+
+| Shortcut | Command |
+| --- | --- |
+| `Ctrl+Alt+T` | Check My Solution |
+| `Ctrl+Shift+H` | Get Hint |
+
 ## The Learning Path
+
+All three languages follow the same path, so you can learn a concept in one language and practise it again in another. The tables show the Python path; the C++ and Java differences are listed after them.
 
 ### Track 1: Python Fundamentals
 
@@ -128,6 +155,25 @@ Other commands: **Antivibe: Pick an Exercise** (any exercise in an unlocked mile
 | 5 | Linked Lists | Search a Linked List, Linked List, Reverse a Linked List |
 | 6 | Binary Search Trees | Insert and Search, In-Order Traversal, Height, Minimum and Maximum, Debug: Is It a BST?, Remove a Value |
 | 7 | From Recursion to Dynamic Programming | Fibonacci, Fast, Climbing Stairs, Maximum Subarray |
+
+### C++ and Java
+
+Same 19 milestones and exercises, with lessons rewritten for each language:
+
+| Python | C++ | Java |
+| --- | --- | --- |
+| Values, Variables & Functions | Programs, Types & Functions | Classes, Types & Methods |
+| Making Decisions | + Debug: Classify a Number | + Debug: Weekday or Weekend (`switch` without `break`) |
+| Lists | Vectors | Arrays & Lists |
+| Strings: Debug: Remove the Spaces | Debug: Shout | Debug: Shout (`toUpperCase()` result thrown away) |
+| Dictionaries & Sets | Maps & Sets | Maps & Sets |
+| Functions & Errors | Functions & Exceptions | Methods & Exceptions (default parameters become overloads) |
+| Classes & Objects: Debug: Light Switch | Debug: Thermostat | Debug: Thermostat (a parameter shadows the field) |
+| Protecting State & Special Methods | Encapsulation & Operators | Encapsulation, equals & toString |
+| Inheritance & Polymorphism | Inheritance & Virtual Functions | Inheritance & Polymorphism |
+| Linked Lists | Linked Lists & Pointers | Linked Lists & References |
+
+In Java every exercise is a small class named after it, in a file of the same name - for example `RectangleArea.java` with `public static double rectangleArea(...)`.
 
 **Debug exercises** start from code that almost works. Your job is to trace it, find the bug and fix it - the skill you need most when your own code fails.
 
@@ -202,6 +248,14 @@ npm run test:integration   # End-to-end test in a real VS Code window (backend m
 - If it runs elsewhere, set `antivibe.apiUrl`
 - Press the refresh button at the top of the Learning Path once it is running
 
+**C++ exercises say the compiler can't be found?**
+- Make sure `g++ --version` works in a terminal (on Windows, for example via MSYS2)
+- Or set `antivibe.cppCompiler` to `clang++` or a full path
+
+**Java exercises say the JDK can't be found?**
+- Make sure `javac -version` works in a terminal (JDK 17 or newer)
+- Or set JAVA_HOME, or `antivibe.javaHome`, to the JDK folder
+
 **"Could not start Python"?**
 - Make sure `python --version` works in a terminal
 - Otherwise set `antivibe.pythonPath` to your interpreter (e.g. `python3` or a full path)
@@ -215,7 +269,7 @@ npm run test:integration   # End-to-end test in a real VS Code window (backend m
 
 ## What's Next
 
-- More milestones (trees, graphs, sorting, file handling)
+- More milestones (graphs, sorting, file handling)
 - Hints that react to your code and your failing tests
 - A code review for C++ and Java solutions
 
